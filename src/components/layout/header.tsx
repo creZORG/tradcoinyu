@@ -5,6 +5,8 @@ import Link from 'next/link';
 import { Menu, X, Rocket } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
+import { usePathname } from 'next/navigation';
+import { useRouter } from 'next/navigation';
 
 const navLinks = [
   { href: '/#architecture', label: 'Architecture' },
@@ -17,25 +19,23 @@ const navLinks = [
 
 export function Header() {
   const [isOpen, setIsOpen] = useState(false);
+  const pathname = usePathname();
+  const router = useRouter();
 
   const handleLinkClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
+    setIsOpen(false);
     if (href.startsWith('/#')) {
       e.preventDefault();
       const sectionId = href.substring(2);
       
-      // If on a different page, navigate to home first
-      if (window.location.pathname !== '/') {
-        window.location.href = `/${href.substring(1)}`;
-        return;
+      if (pathname !== '/') {
+        router.push('/#' + sectionId);
+      } else {
+        const section = document.getElementById(sectionId);
+        if (section) {
+          section.scrollIntoView({ behavior: 'smooth' });
+        }
       }
-      
-      const section = document.getElementById(sectionId);
-      if (section) {
-        section.scrollIntoView({ behavior: 'smooth' });
-        setIsOpen(false);
-      }
-    } else {
-      setIsOpen(false);
     }
   };
 

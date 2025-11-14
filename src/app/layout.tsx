@@ -5,8 +5,8 @@ import { Footer } from '@/components/layout/footer';
 import { Toaster } from "@/components/ui/toaster"
 
 export const metadata: Metadata = {
-  title: 'TradCoin Launchpad',
-  description: 'The official launchpad for TradCoin ($TRAD), a scalable, community-governed blockchain platform.',
+  title: 'TradCoin: The Composable L2 Blockchain',
+  description: 'A scalable, community-governed Layer 2 platform designed to unlock growth, reward participation, and power the future of decentralized applications.',
 };
 
 export default function RootLayout({

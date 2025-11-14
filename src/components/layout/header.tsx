@@ -13,8 +13,6 @@ const navLinks = [
   { href: '/#tradpoints', label: 'TradPoints' },
   { href: '/#learn', label: 'Learn' },
   { href: '/#roadmap', label: 'Roadmap' },
-  { href: '/tasks', label: 'Tasks' },
-  { href: '/leaderboard', label: 'Leaderboard' },
 ];
 
 export function Header() {
@@ -60,11 +58,6 @@ export function Header() {
           ))}
         </nav>
         <div className="flex flex-1 items-center justify-end space-x-4">
-          <Link href="/login">
-            <Button>
-              Launch App
-            </Button>
-          </Link>
           <button
             className="p-2 md:hidden"
             onClick={() => setIsOpen(!isOpen)}

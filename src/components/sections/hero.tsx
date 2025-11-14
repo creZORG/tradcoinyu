@@ -17,11 +17,6 @@ export function Hero() {
             </p>
           </div>
           <div className="space-x-4 mt-6">
-            <Link href="/login">
-                <Button size="lg" variant="default" className="bg-primary/90 hover:bg-primary">
-                  Launch App
-                </Button>
-            </Link>
              <Link href="#architecture">
                 <Button size="lg" variant="outline">
                   Learn More

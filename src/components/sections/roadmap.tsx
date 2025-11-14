@@ -28,16 +28,19 @@ const roadmapPhases = [
   },
 ];
 
-const statusIcons = {
-  completed: <CheckCircle className="h-5 w-5 text-primary" />,
-  "in-progress": <Clock className="h-5 w-5 text-yellow-400 animate-pulse" />,
-  planned: <Circle className="h-5 w-5 text-muted-foreground" />,
-};
-
-const statusColors = {
-  completed: "border-primary/50 bg-primary/10",
-  "in-progress": "border-yellow-400/50 bg-yellow-400/10",
-  planned: "border-border bg-card",
+const statusConfig = {
+  completed: {
+    icon: <CheckCircle className="h-5 w-5 text-primary" />,
+    borderColor: "border-primary/50",
+  },
+  "in-progress": {
+    icon: <Clock className="h-5 w-5 text-yellow-400 animate-pulse" />,
+    borderColor: "border-yellow-400/50",
+  },
+  planned: {
+    icon: <Circle className="h-5 w-5 text-muted-foreground" />,
+    borderColor: "border-border",
+  },
 };
 
 export function Roadmap() {
@@ -55,54 +58,37 @@ export function Roadmap() {
             </p>
           </div>
         </div>
-        <div className="relative mx-auto max-w-5xl py-12">
-          <div className="absolute left-1/2 top-0 bottom-0 w-0.5 bg-border -translate-x-1/2" aria-hidden="true" />
-
-          {roadmapPhases.map((phase, index) => (
-            <div key={phase.name} className="relative mb-12">
-              <div className={cn("relative flex items-start", index % 2 === 1 && "flex-row-reverse")}>
-                <div className="flex-shrink-0 w-1/2 px-8 text-right">
-                  {index % 2 === 0 && (
-                    <div className="p-6 rounded-lg border bg-card shadow-md">
-                      <h3 className="text-xl font-bold mb-2 flex items-center gap-3">
-                        {statusIcons[phase.status as keyof typeof statusIcons]}
-                        {phase.name}
-                      </h3>
-                      <p className="text-muted-foreground mb-4">{phase.description}</p>
-                      <div className="space-y-2 text-left">
-                        {phase.milestones.map(milestone => (
-                           <p key={milestone} className="text-sm flex items-center gap-2">
-                             <CheckCircle className="w-4 h-4 text-primary/50 flex-shrink-0" />
-                             <span>{milestone}</span>
-                           </p>
-                        ))}
-                      </div>
+        <div className="relative mx-auto max-w-3xl py-12">
+          <div className="absolute left-6 top-0 bottom-0 w-0.5 bg-border" aria-hidden="true" />
+          
+          <div className="space-y-12">
+            {roadmapPhases.map((phase) => {
+              const config = statusConfig[phase.status as keyof typeof statusConfig];
+              return (
+                <div key={phase.name} className="relative pl-12">
+                  <div className={cn("absolute left-0 top-1.5 flex h-10 w-10 items-center justify-center rounded-full border-2 bg-background", config.borderColor)}>
+                    <div className="flex h-6 w-6 items-center justify-center rounded-full bg-muted">
+                      {config.icon}
                     </div>
-                  )}
-                </div>
-                <div className="flex-shrink-0 w-1/2 px-8 text-left">
-                  {index % 2 === 1 && (
-                     <div className="p-6 rounded-lg border bg-card shadow-md">
-                        <h3 className="text-xl font-bold mb-2 flex items-center gap-3">
-                            {statusIcons[phase.status as keyof typeof statusIcons]}
-                            {phase.name}
-                        </h3>
-                        <p className="text-muted-foreground mb-4">{phase.description}</p>
-                        <div className="space-y-2 text-left">
-                            {phase.milestones.map(milestone => (
-                               <p key={milestone} className="text-sm flex items-center gap-2">
-                                 <CheckCircle className="w-4 h-4 text-primary/50 flex-shrink-0" />
-                                 <span>{milestone}</span>
-                               </p>
-                            ))}
-                        </div>
+                  </div>
+                  <div className="p-6 rounded-lg border bg-card shadow-md">
+                    <h3 className="text-xl font-bold mb-2 flex items-center gap-3 font-headline">
+                      {phase.name}
+                    </h3>
+                    <p className="text-muted-foreground mb-4 font-body">{phase.description}</p>
+                    <div className="space-y-2 text-left font-body">
+                      {phase.milestones.map(milestone => (
+                        <p key={milestone} className="text-sm flex items-center gap-2 text-muted-foreground">
+                          <CheckCircle className="w-4 h-4 text-primary/50 flex-shrink-0" />
+                          <span>{milestone}</span>
+                        </p>
+                      ))}
                     </div>
-                  )}
+                  </div>
                 </div>
-              </div>
-              <div className="absolute left-1/2 top-8 w-4 h-4 bg-primary rounded-full border-4 border-background -translate-x-1/2 -translate-y-1/2" />
-            </div>
-          ))}
+              );
+            })}
+          </div>
         </div>
       </div>
     </section>

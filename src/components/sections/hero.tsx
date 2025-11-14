@@ -1,4 +1,5 @@
 import { Button } from '@/components/ui/button';
+import Link from 'next/link';
 
 export function Hero() {
   return (
@@ -9,16 +10,18 @@ export function Hero() {
         <div className="flex flex-col items-center space-y-4">
           <div className="space-y-2">
             <h1 className="text-4xl font-bold tracking-tighter sm:text-5xl md:text-6xl lg:text-7xl/none text-shadow-lg text-foreground">
-              TradCoin: The Composable Blockchain
+              TradCoin: The Composable L2 Blockchain
             </h1>
             <p className="mx-auto max-w-[700px] text-lg text-muted-foreground md:text-xl font-body">
               A scalable, community-governed Layer 2 platform designed to unlock growth, reward participation, and power the future of decentralized applications.
             </p>
           </div>
           <div className="space-x-4">
-            <Button size="lg" variant="default" disabled>
-              Mainnet Coming Soon
-            </Button>
+            <Link href="/dashboard">
+                <Button size="lg" variant="default">
+                  Launch App
+                </Button>
+            </Link>
           </div>
         </div>
       </div>

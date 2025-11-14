@@ -7,22 +7,37 @@ import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
 
 const navLinks = [
-  { href: '#architecture', label: 'Architecture' },
-  { href: '#tradpoints', label: 'TradPoints' },
-  { href: '#learn', label: 'Learn' },
+  { href: '/#architecture', label: 'Architecture' },
+  { href: '/#tradpoints', label: 'TradPoints' },
+  { href: '/#learn', label: 'Learn' },
+  { href: '/tasks', label: 'Tasks' },
+  { href: '/leaderboard', label: 'Leaderboard' },
 ];
 
 export function Header() {
   const [isOpen, setIsOpen] = useState(false);
 
-  const scrollToSection = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
-    e.preventDefault();
-    const section = document.querySelector(href);
-    if (section) {
-      section.scrollIntoView({ behavior: 'smooth' });
+  const handleLinkClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
+    if (href.startsWith('/#')) {
+      e.preventDefault();
+      const sectionId = href.substring(2);
+      
+      // If on a different page, navigate to home first
+      if (window.location.pathname !== '/') {
+        window.location.href = `/${href.substring(1)}`;
+        return;
+      }
+      
+      const section = document.getElementById(sectionId);
+      if (section) {
+        section.scrollIntoView({ behavior: 'smooth' });
+        setIsOpen(false);
+      }
+    } else {
       setIsOpen(false);
     }
   };
+
 
   return (
     <header className="sticky top-0 z-50 w-full border-b border-border/40 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
@@ -36,7 +51,7 @@ export function Header() {
             <Link
               key={link.label}
               href={link.href}
-              onClick={(e) => scrollToSection(e, link.href)}
+              onClick={(e) => handleLinkClick(e, link.href)}
               className="text-foreground/60 transition-colors hover:text-foreground/80"
             >
               {link.label}
@@ -44,9 +59,11 @@ export function Header() {
           ))}
         </nav>
         <div className="flex flex-1 items-center justify-end space-x-4">
-          <Button disabled variant="outline">
-            Coming Soon
-          </Button>
+          <Link href="/dashboard">
+            <Button>
+              Launch App
+            </Button>
+          </Link>
           <button
             className="p-2 md:hidden"
             onClick={() => setIsOpen(!isOpen)}
@@ -68,7 +85,7 @@ export function Header() {
                 <Link
                   key={link.label}
                   href={link.href}
-                  onClick={(e) => scrollToSection(e, link.href)}
+                  onClick={(e) => handleLinkClick(e, link.href)}
                   className="flex w-full items-center rounded-md p-2 text-sm font-medium hover:underline"
                 >
                   {link.label}

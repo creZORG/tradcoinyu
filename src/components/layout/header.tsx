@@ -10,6 +10,7 @@ const navLinks = [
   { href: '/#architecture', label: 'Architecture' },
   { href: '/#tradpoints', label: 'TradPoints' },
   { href: '/#learn', label: 'Learn' },
+  { href: '/#roadmap', label: 'Roadmap' },
   { href: '/tasks', label: 'Tasks' },
   { href: '/leaderboard', label: 'Leaderboard' },
 ];

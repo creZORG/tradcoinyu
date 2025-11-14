@@ -17,12 +17,7 @@ import {
 import { Avatar, AvatarFallback, AvatarImage } from '../ui/avatar';
 
 
-const homeNavLinks = [
-  { href: '/#architecture', label: 'Architecture' },
-  { href: '/#tradpoints', label: 'TradPoints' },
-  { href: '/#learn', label: 'Learn' },
-  { href: '/#roadmap', label: 'Roadmap' },
-];
+const homeNavLinks: any[] = [];
 
 const appNavLinks = [
   { href: '/dashboard', label: 'Dashboard' },
@@ -59,7 +54,6 @@ export function Header() {
   const handleLinkClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
     setIsOpen(false);
     if (href.startsWith('/#')) {
-      // This is for same-page anchor links on the homepage
       e.preventDefault();
       const sectionId = href.substring(2);
       const section = document.getElementById(sectionId);

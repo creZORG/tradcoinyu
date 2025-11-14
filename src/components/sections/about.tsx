@@ -1,26 +1,26 @@
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Coins, Handshake, ShoppingBasket, Sparkles } from "lucide-react";
+import { Coins, Handshake, ShoppingBasket, Sparkles, Network } from "lucide-react";
 
 const features = [
   {
-    icon: <ShoppingBasket className="h-8 w-8 text-primary" />,
-    title: "Fuel for the Marketplace",
-    description: "TradCoin ($TRAD) is the native utility token of Tradinta, Africa's premier B2B marketplace. It's designed to facilitate seamless transactions, reducing fees and settlement times for cross-border trade."
+    icon: <Network className="h-8 w-8 text-primary" />,
+    title: "Scalable L2 Architecture",
+    description: "TradCoin is a high-performance Layer 2 network built for speed and low-cost transactions. It inherits the security of its underlying L1 while providing a superior user experience for dApps."
   },
   {
     icon: <Sparkles className="h-8 w-8 text-primary" />,
-    title: "Incentivize Quality",
-    description: "Users earn TradPoints for positive actions like verified sales, 5-star reviews, and platform engagement. These points will be convertible to $TRAD, creating a powerful reward system for trustworthy participants."
+    title: "EVM-Compatible Core",
+    description: "Leveraging the power of the Ethereum Virtual Machine (EVM), TradCoin offers a familiar and robust environment for developers to build and deploy smart contracts using Solidity."
   },
   {
     icon: <Handshake className="h-8 w-8 text-primary" />,
     title: "Community Governance",
-    description: "$TRAD holders will have a voice in the ecosystem's future. The token will power a DAO, allowing the community to vote on platform upgrades, treasury allocation, and new feature proposals."
+    description: "$TRAD holders steer the future through a DAO. The token empowers the community to vote on protocol upgrades, treasury allocation, and new feature proposals."
   },
   {
     icon: <Coins className="h-8 w-8 text-primary" />,
-    title: "Staking & DeFi",
-    description: "Lock up your $TRAD to earn staking rewards and help secure the network. Future integrations will unlock access to DeFi services like 'TradFinance' for working capital loans based on your on-chain reputation."
+    title: "Staking & DeFi Primitives",
+    description: "Secure the network by staking your $TRAD and earn rewards. The ecosystem is seeded with core DeFi primitives like AMMs and lending protocols to bootstrap a vibrant on-chain economy."
   }
 ];
 
@@ -34,10 +34,10 @@ export function About() {
               The Vision
             </div>
             <h2 className="text-3xl font-bold tracking-tighter sm:text-5xl">
-              More Than a Coin. An Economic Engine.
+              More Than a Coin. A Composable Ecosystem.
             </h2>
             <p className="max-w-[900px] text-muted-foreground md:text-xl/relaxed lg:text-base/relaxed xl:text-xl/relaxed font-body">
-              TradCoin is not an isolated asset; it is the lifeblood of the Tradinta ecosystem. It's built to solve real-world problems in African B2B commerce, creating a trust-based, efficient, and community-owned digital economy.
+              TradCoin is not an isolated asset; it is the foundation of a new decentralized economy. It's built to empower developers and users with a fast, affordable, and community-owned platform for the next generation of Web3.
             </p>
           </div>
         </div>

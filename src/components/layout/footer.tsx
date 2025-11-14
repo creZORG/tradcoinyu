@@ -10,7 +10,7 @@ export function Footer() {
         <div className="flex flex-col items-center gap-4 px-8 md:flex-row md:gap-2 md:px-0">
           <Rocket className="hidden h-6 w-6 md:block text-primary" />
           <p className="text-center text-sm leading-loose text-muted-foreground md:text-left">
-            Built for the future of African trade. &copy; {year} TradCoin. All rights reserved.
+            Built for the new era of decentralization. &copy; {year} TradCoin. All rights reserved.
           </p>
         </div>
         <div className="flex items-center gap-4">

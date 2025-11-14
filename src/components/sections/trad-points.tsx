@@ -1,5 +1,5 @@
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { Check, Globe, Star } from "lucide-react";
+import { Zap, TestTube, Code } from "lucide-react";
 
 export function TradPoints() {
   return (
@@ -15,24 +15,24 @@ export function TradPoints() {
           <Card>
             <CardHeader className="text-center">
               <div className="mx-auto bg-primary/10 rounded-full p-3 w-fit">
-                <Globe className="w-8 h-8 text-primary" />
+                <TestTube className="w-8 h-8 text-primary" />
               </div>
-              <CardTitle className="mt-4">Tradinta.com</CardTitle>
-              <CardDescription className="font-body">The Core Marketplace</CardDescription>
+              <CardTitle className="mt-4">Testnet Participation</CardTitle>
+              <CardDescription className="font-body">Help Secure the Network</CardDescription>
             </CardHeader>
             <CardContent>
               <ul className="space-y-2 text-sm text-muted-foreground font-body">
                 <li className="flex items-start gap-2">
-                  <Check className="w-4 h-4 mt-1 text-primary flex-shrink-0" />
-                  <span>Complete sales as a verified manufacturer.</span>
+                  <Zap className="w-4 h-4 mt-1 text-primary flex-shrink-0" />
+                  <span>Run a validator node on the public testnet.</span>
                 </li>
                 <li className="flex items-start gap-2">
-                  <Check className="w-4 h-4 mt-1 text-primary flex-shrink-0" />
-                  <span>Make purchases as a verified buyer.</span>
+                  <Zap className="w-4 h-4 mt-1 text-primary flex-shrink-0" />
+                  <span>Deploy and test smart contracts.</span>
                 </li>
                 <li className="flex items-start gap-2">
-                  <Check className="w-4 h-4 mt-1 text-primary flex-shrink-0" />
-                  <span>Receive 5-star reviews on transactions.</span>
+                  <Zap className="w-4 h-4 mt-1 text-primary flex-shrink-0" />
+                  <span>Report bugs and provide feedback on performance.</span>
                 </li>
               </ul>
             </CardContent>
@@ -40,24 +40,24 @@ export function TradPoints() {
           <Card>
             <CardHeader className="text-center">
               <div className="mx-auto bg-primary/10 rounded-full p-3 w-fit">
-                <Star className="w-8 h-8 text-primary" />
+                <Code className="w-8 h-8 text-primary" />
               </div>
-              <CardTitle className="mt-4">Trad.co.ke</CardTitle>
-              <CardDescription className="font-body">The Community Hub</CardDescription>
+              <CardTitle className="mt-4">Developer Contributions</CardTitle>
+              <CardDescription className="font-body">Build the Future</CardDescription>
             </CardHeader>
             <CardContent>
               <ul className="space-y-2 text-sm text-muted-foreground font-body">
                 <li className="flex items-start gap-2">
-                  <Check className="w-4 h-4 mt-1 text-primary flex-shrink-0" />
-                  <span>Participate in community discussions and polls.</span>
+                  <Zap className="w-4 h-4 mt-1 text-primary flex-shrink-0" />
+                  <span>Contribute to the open-source core protocol.</span>
                 </li>
                 <li className="flex items-start gap-2">
-                  <Check className="w-4 h-4 mt-1 text-primary flex-shrink-0" />
-                  <span>Contribute to educational content and wikis.</span>
+                  <Zap className="w-4 h-4 mt-1 text-primary flex-shrink-0" />
+                  <span>Create public goods and developer tooling.</span>
                 </li>
                 <li className="flex items-start gap-2">
-                  <Check className="w-4 h-4 mt-1 text-primary flex-shrink-0" />
-                  <span>Complete quests and challenges announced by the team.</span>
+                  <Zap className="w-4 h-4 mt-1 text-primary flex-shrink-0" />
+                  <span>Write documentation and educational tutorials.</span>
                 </li>
               </ul>
             </CardContent>
@@ -65,24 +65,24 @@ export function TradPoints() {
           <Card>
             <CardHeader className="text-center">
               <div className="mx-auto bg-primary/10 rounded-full p-3 w-fit">
-                <Globe className="w-8 h-8 text-primary" />
+                <Zap className="w-8 h-8 text-primary" />
               </div>
-              <CardTitle className="mt-4">Partner Sites (e.g., Luna)</CardTitle>
-              <CardDescription className="font-body">Ecosystem Expansion</CardDescription>
+              <CardTitle className="mt-4">Community Engagement</CardTitle>
+              <CardDescription className="font-body">Grow the Ecosystem</CardDescription>
             </CardHeader>
             <CardContent>
               <ul className="space-y-2 text-sm text-muted-foreground font-body">
                 <li className="flex items-start gap-2">
-                  <Check className="w-4 h-4 mt-1 text-primary flex-shrink-0" />
-                  <span>Engage with integrated partner platforms.</span>
+                  <Zap className="w-4 h-4 mt-1 text-primary flex-shrink-0" />
+                  <span>Participate in governance discussions on Discord.</span>
                 </li>
                 <li className="flex items-start gap-2">
-                  <Check className="w-4 h-4 mt-1 text-primary flex-shrink-0" />
-                  <span>Utilize services that adopt TradCoin for rewards.</span>
+                  <Zap className="w-4 h-4 mt-1 text-primary flex-shrink-0" />
+                  <span>Create and share content about TradCoin.</span>
                 </li>
                 <li className="flex items-start gap-2">
-                  <Check className="w-4 h-4 mt-1 text-primary flex-shrink-0" />
-                  <span>Stay tuned for official partner announcements.</span>
+                  <Zap className="w-4 h-4 mt-1 text-primary flex-shrink-0" />
+                  <span>Complete quests announced on Twitter & Telegram.</span>
                 </li>
               </ul>
             </CardContent>

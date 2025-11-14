@@ -27,6 +27,8 @@ const homeNavLinks = [
 const appNavLinks = [
   { href: '/dashboard', label: 'Dashboard' },
   { href: '/tasks', label: 'Tasks' },
+  { href: '/swap', label: 'Swap' },
+  { href: '/stake', label: 'Stake' },
   { href: '/leaderboard', label: 'Leaderboard' },
 ];
 
@@ -39,7 +41,7 @@ export function Header() {
   const [isAuthenticated, setIsAuthenticated] = useState(false);
 
   useEffect(() => {
-    const appPaths = ['/dashboard', '/tasks', '/leaderboard', '/login'];
+    const appPaths = ['/dashboard', '/tasks', '/leaderboard', '/login', '/swap', '/stake', '/faucet', '/liquidity', '/governance'];
     const currentIsAppView = appPaths.some(p => pathname.startsWith(p));
     setIsAppView(currentIsAppView);
 
@@ -50,13 +52,18 @@ export function Header() {
     if (pathname === '/login') {
       setIsAuthenticated(false);
     }
-    if (pathname === '/' || homeNavLinks.some(l => l.href === pathname)) {
+    const homePaths = ['/', '/architecture', '/tradpoints', '/education', '/roadmap'];
+    if (homePaths.some(p => pathname === p)) {
        setIsAuthenticated(false);
     }
 
   }, [pathname]);
 
-  const handleLinkClick = () => {
+  const handleLinkClick = (href: string) => {
+    if (homeNavLinks.some(link => link.href === href) && isAppView) {
+      // If we are in the app view and click a home link, we should go to the homepage
+      window.location.href = href;
+    }
     setIsOpen(false);
   };
 
@@ -105,7 +112,7 @@ export function Header() {
             <Link
               key={link.label}
               href={link.href}
-              onClick={handleLinkClick}
+              onClick={() => handleLinkClick(link.href)}
               className={cn(
                 "transition-colors hover:text-foreground/80",
                 pathname === link.href ? "text-foreground" : "text-foreground/60"
@@ -146,7 +153,7 @@ export function Header() {
                 <Link
                   key={link.label}
                   href={link.href}
-                  onClick={handleLinkClick}
+                  onClick={() => handleLinkClick(link.href)}
                   className="flex w-full items-center rounded-md p-2 text-sm font-medium hover:underline"
                 >
                   {link.label}

@@ -2,9 +2,16 @@
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { ResponsiveContainer, AreaChart, XAxis, YAxis, CartesianGrid, Tooltip, Area } from 'recharts';
 import { USERS, RECENT_ACTIVITIES, POINT_DATA } from '@/lib/mock-data';
+import { Crown, TestTube, Users } from "lucide-react";
 
 export default function Dashboard() {
   const currentUser = USERS[0];
+
+  const activityIcons: { [key: string]: React.ReactNode } = {
+    crown: <Crown />,
+    'test-tube': <TestTube />,
+    users: <Users />,
+  };
 
   return (
     <div className="flex-1 space-y-4 p-4 pt-6 md:p-8">
@@ -96,7 +103,7 @@ export default function Dashboard() {
               {RECENT_ACTIVITIES.map((activity, index) => (
                 <div key={index} className="flex items-center">
                   <div className="flex h-8 w-8 items-center justify-center rounded-full bg-primary/10 text-primary">
-                    {activity.icon}
+                    {activityIcons[activity.icon] || null}
                   </div>
                   <div className="ml-4 space-y-1">
                     <p className="text-sm font-medium leading-none">{activity.title}</p>

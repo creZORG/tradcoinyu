@@ -10,7 +10,6 @@ const navLinks = [
   { href: '#architecture', label: 'Architecture' },
   { href: '#tradpoints', label: 'TradPoints' },
   { href: '#learn', label: 'Learn' },
-  { href: '#utility-tool', label: 'Utility Engine' },
 ];
 
 export function Header() {

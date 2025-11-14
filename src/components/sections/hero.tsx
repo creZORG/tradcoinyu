@@ -1,11 +1,11 @@
 import { Button } from '@/components/ui/button';
+import { AnimatedGrid } from '@/components/ui/animated-grid';
 import Link from 'next/link';
 
 export function Hero() {
   return (
-    <section id="home" className="relative h-[80vh] min-h-[600px] w-full flex items-center justify-center text-center p-0">
-      <div className="absolute inset-0 bg-primary/20 -z-10" />
-      <div className="absolute inset-0 bg-gradient-to-b from-transparent to-background -z-10" />
+    <section id="home" className="relative h-[80vh] min-h-[600px] w-full flex items-center justify-center text-center p-0 overflow-hidden">
+      <AnimatedGrid />
       <div className="container px-4 md:px-6 z-10">
         <div className="flex flex-col items-center space-y-4">
           <div className="space-y-2">
@@ -16,10 +16,15 @@ export function Hero() {
               A scalable, community-governed Layer 2 platform designed to unlock growth, reward participation, and power the future of decentralized applications.
             </p>
           </div>
-          <div className="space-x-4">
-            <Link href="/dashboard">
-                <Button size="lg" variant="default">
+          <div className="space-x-4 mt-6">
+            <Link href="/login">
+                <Button size="lg" variant="default" className="bg-primary/90 hover:bg-primary">
                   Launch App
+                </Button>
+            </Link>
+             <Link href="#architecture">
+                <Button size="lg" variant="outline">
+                  Learn More
                 </Button>
             </Link>
           </div>

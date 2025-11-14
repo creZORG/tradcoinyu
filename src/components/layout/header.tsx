@@ -7,10 +7,10 @@ import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
 
 const navLinks = [
-  { href: '#about', label: 'About' },
+  { href: '#architecture', label: 'Architecture' },
   { href: '#tradpoints', label: 'TradPoints' },
   { href: '#learn', label: 'Learn' },
-  { href: '#utility-tool', label: 'Utility Tool' },
+  { href: '#utility-tool', label: 'Utility Engine' },
 ];
 
 export function Header() {

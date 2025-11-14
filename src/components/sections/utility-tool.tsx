@@ -40,7 +40,7 @@ export function UtilityTool() {
     if (state.message === "Success") {
       toast({
         title: "Suggestions Generated!",
-        description: "Your new utility ideas are ready below.",
+        description: "Your new utility models are ready below.",
       });
       formRef.current?.reset();
       setTimeout(() => {
@@ -56,11 +56,11 @@ export function UtilityTool() {
         <div className="flex flex-col items-center justify-center space-y-4 text-center">
           <div className="space-y-2">
             <div className="inline-block rounded-lg bg-background px-3 py-1 text-sm font-body">
-              AI Super Utility
+              Utility & Tokenomics Engine
             </div>
-            <h2 className="text-3xl font-bold tracking-tighter sm:text-5xl">Explore New Frontiers for $TRAD</h2>
+            <h2 className="text-3xl font-bold tracking-tighter sm:text-5xl">Design the Future of Value</h2>
             <p className="max-w-[900px] text-muted-foreground md:text-xl/relaxed lg:text-base/relaxed xl:text-xl/relaxed font-body">
-              Use our AI tool to brainstorm innovative utility and tokenomics for TradCoin. Input your goals and let our specialized model, trained on blockchain architecture and economic design, provide expert suggestions.
+              Brainstorm novel economic models and token utility. Our AI, trained on advanced blockchain architecture and tokenomic design, helps you explore and innovate. Define your goals and let the engine propose sophisticated, value-driven solutions.
             </p>
           </div>
         </div>
@@ -68,18 +68,18 @@ export function UtilityTool() {
           <Card>
             <form ref={formRef} action={formAction}>
               <CardHeader>
-                <CardTitle>TradCoin Utility Generator</CardTitle>
+                <CardTitle>TradCoin Utility & Tokenomics Engine</CardTitle>
                 <CardDescription className="font-body">
-                  Describe your goals and let our AI provide tokenomics and utility ideas.
+                  Define high-level economic goals and let our AI generate innovative utility and tokenomics models.
                 </CardDescription>
               </CardHeader>
               <CardContent className="space-y-4">
                 <div className="space-y-2">
-                  <Label htmlFor="tokenUtilityGoals">Token Utility Goals</Label>
+                  <Label htmlFor="tokenUtilityGoals">Economic & Utility Goals</Label>
                   <Textarea
                     id="tokenUtilityGoals"
                     name="tokenUtilityGoals"
-                    placeholder="e.g., Incentivize participation, facilitate transactions, reward quality..."
+                    placeholder="e.g., Incentivize long-term staking, fund public goods, create a deflationary fee mechanism..."
                     defaultValue={TOKEN_UTILITY_GOALS}
                     rows={4}
                     required
@@ -99,8 +99,8 @@ export function UtilityTool() {
             <div ref={resultRef} className="mt-8">
               <Card className="shadow-lg animate-in fade-in-50">
                 <CardHeader>
-                  <CardTitle>AI Generated Suggestions</CardTitle>
-                  <CardDescription className="font-body">Here are some innovative utility ideas for TradCoin.</CardDescription>
+                  <CardTitle>AI-Generated Economic Models</CardTitle>
+                  <CardDescription className="font-body">Here are some innovative utility and tokenomics ideas for TradCoin.</CardDescription>
                 </CardHeader>
                 <CardContent>
                   <p className="whitespace-pre-wrap font-body text-card-foreground/90">

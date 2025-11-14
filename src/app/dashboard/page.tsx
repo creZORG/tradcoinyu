@@ -1,7 +1,20 @@
+'use client';
+
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Zap, Activity, Users, Award } from "lucide-react";
 import Link from "next/link";
+import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from 'recharts';
+
+const chartData = [
+  { name: 'Jan', points: 400 },
+  { name: 'Feb', points: 300 },
+  { name: 'Mar', points: 600 },
+  { name: 'Apr', points: 800 },
+  { name: 'May', points: 500 },
+  { name: 'Jun', points: 700 },
+  { name: 'Jul', points: 1337 },
+];
 
 export default function DashboardPage() {
   const userName = "Satoshi";
@@ -21,27 +34,27 @@ export default function DashboardPage() {
       </div>
 
       <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
-        <Card className="lg:col-span-2">
+        <Card>
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
               <Zap className="text-primary" />
-              Your TradPoints Balance
+              Your TradPoints
             </CardTitle>
           </CardHeader>
           <CardContent>
             <p className="text-5xl font-bold">{tradPoints.toLocaleString()}</p>
             <p className="text-muted-foreground mt-2">
-              Your points are accumulating. Keep participating to earn more!
+              Keep participating!
             </p>
             <Link href="/tasks">
               <Button className="mt-4">
                 <Award className="mr-2" />
-                Earn More Points
+                Earn More
               </Button>
             </Link>
           </CardContent>
         </Card>
-
+        
         <Card>
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
@@ -52,11 +65,34 @@ export default function DashboardPage() {
           <CardContent>
             <p className="text-5xl font-bold">#{rank}</p>
             <p className="text-muted-foreground mt-2">
-              You're climbing the ranks. Keep it up!
+              Climbing the leaderboard.
             </p>
             <Link href="/leaderboard">
               <Button variant="outline" className="mt-4">View Leaderboard</Button>
             </Link>
+          </CardContent>
+        </Card>
+
+        <Card className="md:col-span-2 lg:col-span-3">
+          <CardHeader>
+            <CardTitle>Points Over Time</CardTitle>
+            <CardDescription>Your TradPoint accumulation for the year.</CardDescription>
+          </CardHeader>
+          <CardContent className="h-[300px] w-full">
+            <ResponsiveContainer width="100%" height="100%">
+              <LineChart data={chartData} margin={{ top: 5, right: 20, left: -10, bottom: 5 }}>
+                <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" />
+                <XAxis dataKey="name" stroke="hsl(var(--muted-foreground))" />
+                <YAxis stroke="hsl(var(--muted-foreground))" />
+                <Tooltip
+                    contentStyle={{
+                        backgroundColor: 'hsl(var(--background))',
+                        borderColor: 'hsl(var(--border))',
+                    }}
+                />
+                <Line type="monotone" dataKey="points" stroke="hsl(var(--primary))" strokeWidth={2} activeDot={{ r: 8 }} />
+              </LineChart>
+            </ResponsiveContainer>
           </CardContent>
         </Card>
 

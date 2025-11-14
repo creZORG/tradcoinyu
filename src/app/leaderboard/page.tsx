@@ -1,6 +1,7 @@
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Trophy } from "lucide-react";
+import { cn } from "@/lib/utils";
 
 const leaderboardData = [
   { rank: 1, name: "Satoshi", points: 13370, avatar: "/avatars/01.png" },
@@ -37,30 +38,35 @@ export default function LeaderboardPage() {
             {leaderboardData.map((user, index) => (
               <div
                 key={user.rank}
-                className={`flex items-center gap-4 p-3 rounded-lg ${
-                  index < 3 ? "bg-accent/50 border border-primary/20" : ""
-                }`}
+                className={cn(
+                  "flex items-center gap-4 p-3 rounded-lg",
+                  index < 3 && "bg-primary/10 border border-primary/20 scale-105"
+                )}
               >
-                <div className="font-bold text-lg w-8 text-center">
+                <div className="font-bold text-lg w-10 text-center flex-shrink-0">
                   {index < 3 ? (
                     <Trophy
-                      className={`w-6 h-6 mx-auto ${
-                        index === 0 ? "text-yellow-400" : index === 1 ? "text-slate-400" : "text-yellow-700"
-                      }`}
+                      className={cn(
+                        "w-7 h-7 mx-auto",
+                        index === 0 && "text-yellow-400",
+                        index === 1 && "text-slate-400",
+                        index === 2 && "text-yellow-700"
+                      )}
+                      strokeWidth={2.5}
                     />
                   ) : (
                     user.rank
                   )}
                 </div>
-                <Avatar>
+                <Avatar className="h-12 w-12 border-2 border-primary/50">
                   <AvatarImage src={`https://i.pravatar.cc/150?u=${user.name}`} />
                   <AvatarFallback>{user.name.charAt(0)}</AvatarFallback>
                 </Avatar>
                 <div className="flex-1">
-                  <p className="font-semibold">{user.name}</p>
+                  <p className="font-semibold text-lg">{user.name}</p>
                 </div>
                 <div className="text-right">
-                  <p className="font-bold text-lg text-primary">{user.points.toLocaleString()} TP</p>
+                  <p className="font-bold text-xl text-primary">{user.points.toLocaleString()} TP</p>
                 </div>
               </div>
             ))}

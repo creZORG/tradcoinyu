@@ -59,7 +59,7 @@ export function Header() {
           ))}
         </nav>
         <div className="flex flex-1 items-center justify-end space-x-4">
-          <Link href="/dashboard">
+          <Link href="/login">
             <Button>
               Launch App
             </Button>

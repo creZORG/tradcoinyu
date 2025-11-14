@@ -22,7 +22,7 @@ export function Hero() {
                   Launch App & Earn Points
                 </Button>
             </Link>
-             <Link href="#architecture">
+             <Link href="/architecture">
                 <Button size="lg" variant="outline">
                   Learn More
                 </Button>

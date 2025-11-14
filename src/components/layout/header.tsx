@@ -17,7 +17,12 @@ import {
 import { Avatar, AvatarFallback, AvatarImage } from '../ui/avatar';
 
 
-const homeNavLinks: any[] = [];
+const homeNavLinks = [
+  { href: '/architecture', label: 'Architecture' },
+  { href: '/tradpoints', label: 'TradPoints' },
+  { href: '/education', label: 'Education' },
+  { href: '/roadmap', label: 'Roadmap' },
+];
 
 const appNavLinks = [
   { href: '/dashboard', label: 'Dashboard' },
@@ -45,22 +50,14 @@ export function Header() {
     if (pathname === '/login') {
       setIsAuthenticated(false);
     }
-    if (pathname === '/') {
+    if (pathname === '/' || homeNavLinks.some(l => l.href === pathname)) {
        setIsAuthenticated(false);
     }
 
   }, [pathname]);
 
-  const handleLinkClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
+  const handleLinkClick = () => {
     setIsOpen(false);
-    if (href.startsWith('/#')) {
-      e.preventDefault();
-      const sectionId = href.substring(2);
-      const section = document.getElementById(sectionId);
-      if (section) {
-        section.scrollIntoView({ behavior: 'smooth' });
-      }
-    }
   };
 
   const navLinks = isAppView ? appNavLinks : homeNavLinks;
@@ -108,7 +105,7 @@ export function Header() {
             <Link
               key={link.label}
               href={link.href}
-              onClick={(e) => handleLinkClick(e, link.href)}
+              onClick={handleLinkClick}
               className={cn(
                 "transition-colors hover:text-foreground/80",
                 pathname === link.href ? "text-foreground" : "text-foreground/60"
@@ -149,7 +146,7 @@ export function Header() {
                 <Link
                   key={link.label}
                   href={link.href}
-                  onClick={(e) => handleLinkClick(e, link.href)}
+                  onClick={handleLinkClick}
                   className="flex w-full items-center rounded-md p-2 text-sm font-medium hover:underline"
                 >
                   {link.label}

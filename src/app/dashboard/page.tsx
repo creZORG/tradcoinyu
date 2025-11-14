@@ -5,27 +5,13 @@ import { Button } from "@/components/ui/button";
 import { Zap, Activity, Users, Award } from "lucide-react";
 import Link from "next/link";
 import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from 'recharts';
-
-const chartData = [
-  { name: 'Jan', points: 400 },
-  { name: 'Feb', points: 300 },
-  { name: 'Mar', points: 600 },
-  { name: 'Apr', points: 800 },
-  { name: 'May', points: 500 },
-  { name: 'Jun', points: 700 },
-  { name: 'Jul', points: 1337 },
-];
+import { chartData, recentActivities } from "@/lib/mock-data";
 
 export default function DashboardPage() {
   const userName = "Satoshi";
   const tradPoints = 1337;
   const rank = 42;
-  const recentActivities = [
-    { description: "Completed 'Follow on Twitter' task", points: 50, time: "2h ago" },
-    { description: "Joined the Discord community", points: 100, time: "1d ago" },
-    { description: "Deployed a testnet contract", points: 500, time: "3d ago" },
-  ];
-
+  
   return (
     <div className="container py-12">
       <div className="mb-8 space-y-2">

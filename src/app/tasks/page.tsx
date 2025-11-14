@@ -2,38 +2,14 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle, CardFooter }
 import { Button } from "@/components/ui/button";
 import { CheckCircle, Code, MessageCircle, Twitter, Zap } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
+import { tasks } from "@/lib/mock-data";
+import React from "react";
 
-const tasks = [
-  {
-    category: "Community",
-    icon: <MessageCircle className="w-8 h-8 text-primary" />,
-    items: [
-      { title: "Join our Discord", points: 100, completed: true, href: "#" },
-      { title: "Follow on Twitter", points: 50, completed: true, href: "#" },
-      { title: "Retweet our announcement", points: 75, completed: false, href: "#" },
-      { title: "Participate in a governance poll", points: 150, completed: false, href: "#" },
-    ]
-  },
-  {
-    category: "Testnet",
-    icon: <Code className="w-8 h-8 text-primary" />,
-    items: [
-      { title: "Request testnet funds", points: 200, completed: false, href: "#" },
-      { title: "Deploy a smart contract", points: 500, completed: true, href: "#" },
-      { title: "Make a transaction", points: 100, completed: false, href: "#" },
-      { title: "Report a bug", points: 1000, completed: false, href: "#" },
-    ]
-  },
-  {
-    category: "Content Creation",
-    icon: <Twitter className="w-8 h-8 text-primary" />,
-    items: [
-      { title: "Write a thread about TradCoin", points: 750, completed: false, href: "#" },
-      { title: "Create a short video explainer", points: 1500, completed: false, href: "#" },
-      { title: "Design a meme", points: 250, completed: false, href: "#" },
-    ]
-  }
-];
+const categoryIcons: { [key: string]: React.ReactNode } = {
+  "Community": <MessageCircle className="w-8 h-8 text-primary" />,
+  "Testnet": <Code className="w-8 h-8 text-primary" />,
+  "Content Creation": <Twitter className="w-8 h-8 text-primary" />,
+};
 
 export default function TasksPage() {
   return (
@@ -49,7 +25,7 @@ export default function TasksPage() {
         {tasks.map(taskCategory => (
           <div key={taskCategory.category}>
             <h2 className="text-2xl font-bold mb-6 flex items-center gap-3">
-              {taskCategory.icon}
+              {categoryIcons[taskCategory.icon]}
               {taskCategory.category} Quests
             </h2>
             <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
